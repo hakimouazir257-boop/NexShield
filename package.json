@@ -1,0 +1,15 @@
+{
+  "name": "nexshield",
+  "version": "1.0.0",
+  "description": "NexShield: cybersecurity, website security and web application security.",
+  "license": "ISC",
+  "private": true,
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "ejs": "^5.0.2",
+    "express": "^5.2.1"
+  }
+}

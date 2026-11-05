@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NexShield | Cybersecurity & Web Application Security</title>
+<meta name="description" content="NexShield focuses on website security, web application assessment, vulnerability analysis, and responsible cybersecurity practices.">
+<meta property="og:title" content="NexShield | Cybersecurity & Web Application Security">
+<meta property="og:description" content="Secure Today, Protect Tomorrow.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l12 5v8c0 8-5 13-12 15C9 28 4 23 4 15V7z' fill='%232878D0'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/nexshield.css">
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="#home">⛉ NEXSHIELD</a>
+  <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+  <div class="links">
+    <% [["about","About"],["capabilities","Capabilities"],["services","Services"],["lab","Security Lab"],["projects","Projects"],["insights","Insights"],["contact","Contact"]].forEach(l=>{ %><a href="#<%= l[0] %>"><%= l[1] %></a><% }) %>
+  </div>
+</nav>
+
+<header id="home" class="hero">
+  <p class="status"><i></i>NEXSHIELD SYSTEM // ONLINE</p>
+  <h1>SECURE YOUR<br>DIGITAL FUTURE</h1>
+  <p class="lead">Proactive cybersecurity. Smarter protection. Stronger digital foundations.</p>
+  <p class="intro">NexShield is an emerging cybersecurity initiative focused on helping businesses understand digital risks, identify security weaknesses, and strengthen their online presence.</p>
+  <div class="btns"><a class="btn solid" href="#contact">Contact Us</a><a class="btn" href="#capabilities">Explore Our Expertise</a></div>
+</header>
+
+<section class="overview panel" aria-label="System overview">
+  <% ["SECURITY RESEARCH","WEB APPLICATION SECURITY","VULNERABILITY ANALYSIS","CONTINUOUS LEARNING"].forEach((x,i)=>{ %><div class="ov <%= ['blue','purple','amber','blue'][i] %>"><span class="bar"></span><%= x %></div><% }) %>
+</section>
+
+<section id="terminal" class="sec">
+  <h2>NEXSHIELD // CENTRAL SECURITY TERMINAL</h2>
+  <div class="term panel" id="term" tabindex="-1">
+    <div class="tbar"><b></b><b></b><b></b><span>nexshield@terminal:~</span></div>
+    <div id="out" aria-live="polite"></div>
+    <label class="prompt">nexshield:~$ <input id="cmd" autocomplete="off" spellcheck="false" aria-label="Terminal command"></label>
+  </div>
+</section>
+
+<section id="about" class="sec">
+  <h2>ABOUT NEXSHIELD</h2>
+  <p class="txt">In an increasingly connected world, digital security is no longer optional. Websites and web applications face evolving security challenges that require awareness, careful assessment, and responsible protection.</p>
+  <p class="txt">NexShield aims to build stronger digital foundations through cybersecurity research, vulnerability assessment, security awareness, and secure development practices.</p>
+  <div class="grid g3">
+    <% d.principles.forEach((p,i)=>{ %><article class="card panel"><span class="num">0<%= i+1 %></span><h3><%= p[0] %></h3><p><%= p[1] %></p></article><% }) %>
+  </div>
+</section>
+
+<section id="capabilities" class="sec">
+  <h2>OUR SECURITY CAPABILITIES</h2>
+  <p class="sub">Identifying vulnerabilities. Strengthening digital security.</p>
+  <div class="grid g3">
+    <% d.caps.forEach((c,i)=>{ %>
+    <article class="card panel cap <%= c.c %>"><div class="icon" aria-hidden="true"><%= c.icon %></div><span class="num">0<%= i+1 %></span><h3><%= c.t %></h3><p><%= c.d %></p>
+      <ul><% c.i.forEach(x=>{ %><li><%= x %></li><% }) %></ul></article>
+    <% }) %>
+  </div>
+</section>
+
+<section id="services" class="sec">
+  <h2>WHAT WE DO</h2>
+  <p class="sub">Practical security services focused on stronger digital protection.</p>
+  <div class="grid g3">
+    <% d.services.forEach((s,i)=>{ %>
+    <article class="card panel <%= s.c %>"><span class="num">0<%= i+1 %></span><h3><%= s.t %></h3><p><%= s.d %></p><span class="tag"><%= s.status %></span><a class="more" href="#contact">Contact Us</a></article>
+    <% }) %>
+  </div>
+</section>
+
+<section id="lab" class="sec">
+  <h2>SECURITY LAB</h2>
+  <p class="sub">Research. Experimentation. Continuous learning.</p>
+  <div class="grid g3">
+    <% d.lab.forEach(l=>{ %><article class="card panel amber"><h3><%= l.t %></h3><p class="mono"><%= l.tool %></p><span class="tag"><%= l.status %></span></article><% }) %>
+  </div>
+  <p class="note">All security experiments and assessments are conducted in authorized environments and controlled testing labs.</p>
+</section>
+
+<section id="projects" class="sec">
+  <h2>SELECTED PROJECTS</h2>
+  <p class="sub">Technical work, research, and development.</p>
+  <div class="grid g2">
+    <% d.projects.forEach(p=>{ %>
+    <article class="card panel purple"><span class="tag"><%= p.status %></span><h3><%= p.t %></h3><p><%= p.d %></p>
+      <p class="mono"><%= p.cat %> | <%= p.tech.join(", ") %></p>
+      <% if (p.gh) { %><a class="more" href="<%= p.gh %>" rel="noopener">GitHub</a><% } %></article>
+    <% }) %>
+  </div>
+</section>
+
+<section id="insights" class="sec">
+  <h2>SECURITY INSIGHTS</h2>
+  <p class="sub">Knowledge is the first layer of protection.</p>
+  <div class="grid g3">
+    <% d.insights.forEach(a=>{ %>
+    <article class="card panel blue"><span class="tag"><%= a.cat %></span><h3><%= a.t %></h3><p><%= a.d %></p><p class="mono"><%= a.date %></p>
+      <% if (a.url) { %><a class="more" href="<%= a.url %>">Read More</a><% } else { %><span class="soon">Coming soon</span><% } %></article>
+    <% }) %>
+  </div>
+</section>
+
+<section id="approach" class="sec">
+  <h2>HOW WE APPROACH SECURITY</h2>
+  <ol class="steps">
+    <% d.steps.forEach((s,i)=>{ %><li class="panel"><span class="num">0<%= i+1 %></span><h3><%= s[0] %></h3><p><%= s[1] %></p></li><% }) %>
+  </ol>
+  <p class="note">Security testing is performed only with explicit authorization and within an agreed scope.</p>
+</section>
+
+<section id="contact" class="sec">
+  <h2>LET’S SECURE YOUR DIGITAL PRESENCE</h2>
+  <p class="sub">Have a website or web application that needs a security assessment? Let’s discuss your requirements.</p>
+  <div class="grid g2">
+    <form id="form" class="panel card" novalidate>
+      <% [["name","Name","text"],["email","Email","email"],["subject","Subject","text"]].forEach(f=>{ %>
+      <label>Your <%= f[1].toLowerCase() %><input name="<%= f[0] %>" type="<%= f[2] %>" required></label><small data-for="<%= f[0] %>"></small><% }) %>
+      <label>Message<textarea name="message" rows="4" required></textarea></label><small data-for="message"></small>
+      <button class="btn solid" type="submit">Send Message</button>
+      <p id="fstatus" role="status"></p>
+    </form>
+    <div class="panel card">
+      <h3>CONTACT DETAILS</h3>
+      <p class="mono">Business email: <%= d.contact.email ? d.contact.email : "[to be supplied]" %></p>
+      <p class="mono">LinkedIn: <%= d.contact.linkedin ? d.contact.linkedin : "[to be supplied]" %></p>
+      <p class="mono">GitHub: <%= d.contact.github ? d.contact.github : "[to be supplied]" %></p>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <b>⛉ NEXSHIELD</b> Secure Today, Protect Tomorrow.
+  <p>Building a safer digital future through responsible security practices.</p>
+  <p class="mono">© 2026 NexShield. Security testing only with explicit authorization.</p>
+</footer>
+<script src="/js/nexshield.js"></script>
+</body>
+</html>
